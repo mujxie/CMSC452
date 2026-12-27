@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CMSC 452: Data Mining</title>
+<style>
+body {
+  font-family: 'Georgia', serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f9f9f9;
+  color: #222;
+}
+header {
+  background-color: #003366;
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+}
+header h1 {
+  margin: 0;
+  font-size: 2.5em;
+}
+main {
+  max-width: 960px;
+  margin: auto;
+  padding: 40px 20px;
+}
+nav.navbar {
+  background-color: #333;
+  color: white;
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+nav.navbar a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 12px;
+  margin: 5px 15px;
+  background-color: #444;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+nav.navbar a:hover {
+  background-color: #666;
+}
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #444;
+  min-width: 180px;
+  z-index: 1;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.dropdown-content a {
+  display: block;
+  color: white;
+  padding: 8px 12px;
+  text-decoration: none;
+}
+.dropdown-content a:hover {
+  background-color: #666;
+}
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+h3 {
+  color: #003366;
+  margin-top: 1.5em;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1em;
+}
+table th, table td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #ccc;
+}
+footer {
+  background-color: #eee;
+  color: #777;
+  text-align: center;
+  padding: 30px 10px;
+  font-size: 0.9em;
+  margin-top: 40px;
+}
+.shiny-title {
+  font-size: 2rem;
+  font-weight: bold;
+  background: linear-gradient(90deg, #ff416c, #d31bca, #1e90ff, #00ffcc);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 5s linear infinite;
+}
+@keyframes shine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+.news-list {
+  font-size: 1rem;
+  line-height: 1.6;
+  padding-left: 1.2em;
+}
+.news-list li {
+  margin-bottom: 1em;
+}
+.course-list-inline {
+  list-style: none; 
+  padding: 0; 
+  margin: 0;
+}
+.course-list-inline li {
+  display: inline-block; 
+  margin-right: 15px; 
+}
+.course-list-inline li:not(:last-child)::after {
+  content: " | ";
+  margin-left: 5px; 
+}
+/* Mobile navbar toggle */
+.navbar-toggle { display: none; background-color: #444; color: white; padding: 8px 12px; cursor: pointer; border: none; font-size: 16px; } 
+@media (max-width: 600px) { 
+  .navbar { flex-direction: column; align-items: flex-start; } 
+  .navbar a { display: none; width: 100%; margin: 0; border-radius: 0; } 
+  .navbar a.show { display: block; } 
+  .navbar-toggle { display: block; margin-bottom: 10px; } 
+
+    body {
+      background-color: #003366;
+      color: white;
+  }
+
+  h3 {
+    color: white;
+  }
+  
+  a {
+  color: #FFD966;
+  
+  }
+}
+
+
+main { line-height: 1.5; }
+table th { vertical-align: top; }
+tbody tr:hover { background: rgba(120, 140, 160, .10); }
+@media (max-width: 600px) {
+  main { padding: 16px 12px; }
+  header h1 { font-size: 2em; }
+  table { font-size: .92em; }
+  table td, table th { padding: 7px 4px; }
+  nav.navbar a { box-sizing: border-box; margin: 2px 0; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>CMSC 452: Data Mining</h1>
+</header>
+
+<nav class="navbar">
+  <button class="navbar-toggle" aria-expanded="false" onclick="toggleNavbar(this)">☰ Menu</button>
+  <a href="https://cs.millersville.edu/~jxie/">Home</a>
+  <a href="https://cs.millersville.edu/~jxie/teaching/">Teaching</a>
+  <a href="https://cs.millersville.edu/~jxie/research/">Research</a>
+  <a href="https://cs.millersville.edu/~jxie/resources/">Resources</a>
+  <a href="https://cs.millersville.edu/~jxie/lab/"><strong>TheoryX Lab</strong></a>
+</nav>
+
+<main>
+  <section>
+    <h3>Instructor</h3>
+    <p>Dr. Jingnan Xie<br>
+    Email: <a href="mailto:jingnan.xie@millersville.edu">jingnan.xie@millersville.edu</a><br>
+    Office: Roddy 142</p>
+    <p><strong>Spring 2027 · Section 01 · Roddy 147</strong><br>
+    Monday and Friday, 10:00–10:50 AM<br>
+    Thursday, 11:00 AM–12:50 PM</p>
+    <p><strong>Office hours</strong> · <a href="https://millersville.zoom.us/j/98050114590">Join on Zoom</a><br>
+    Monday and Friday, 12:00–1:00 PM and 2:00–3:00 PM<br>
+    Thursday, 10:00–11:00 AM</p>
+  </section>
+
+  <section>
+    <h3>Course Description</h3>
+    <p>How many students will enroll next fall? Which movies appeal to the same viewers? Data mining uses patterns in data to answer questions like these. You will use Python and Jupyter notebooks to clean data, build models, and test them on new data. You will also learn how a language model uses documents to answer questions and how to check its answers.</p>
+    <p>Prerequisites: CMSC 366 and one of MATH 235, MATH 333, or MATH 335.</p>
+  </section>
+
+  <section>
+    <h3>Course Outcomes</h3>
+    <ol>
+      <li>Choose a question that data can answer and identify the information you need.</li>
+      <li>Use tables, graphs, and summary statistics to spot patterns, missing values, and unusual observations.</li>
+      <li>Plan a fair comparison and use confidence intervals to explain uncertainty in an estimate.</li>
+      <li>Use regression to predict a number and classification to predict a category.</li>
+      <li>Group similar records with clustering and explain what the groups have in common.</li>
+      <li>Compare models on new data, choose a useful measure of performance, and explain likely errors.</li>
+      <li>Explain how transformers use attention and check a model’s answer against its sources.</li>
+      <li>Complete an independent data mining project and present your findings and their limits.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h3>Course Materials &amp; Resources</h3>
+    <ul>
+      <li><a href="files/CMSC_452_Syllabus_Spring_2027.pdf">Spring 2027 syllabus (PDF)</a></li>
+      <li><a href="#schedule">Weekly topics and chapter links</a></li>
+      <li><a href="00_First_notebook.html">Interactive Lecture Notes (HTML)</a></li>
+      <li><a href="https://github.com/mujxie/CMSC452/archive/refs/heads/main.zip">Download the course repository (ZIP)</a> or <a href="https://github.com/mujxie/CMSC452">browse them on GitHub</a>.</li>
+      <li><a href="https://millersville.desire2learn.com/d2l/home">D2L</a> for announcements, assignments, due dates, and grades.</li>
+    </ul>
+    <p><strong>First time using Jupyter?</strong> Start with Chapter 00. Open the downloaded notebook in JupyterLab and choose <strong>Run → Run All Cells</strong>. Each notebook works on its own. Connect to the internet the first time so any missing packages can install. Chapters 25–27 also download and save the models they need.</p>
+  </section>
+
+  <section>
+    <h3>Course Policies</h3>
+    <p>Attendance is required for lectures and labs. I reply to email within 24 weekday hours unless I announce an exception. You have three grace days to use across all labs. Once you use them, I cannot accept late labs.</p>
+  </section>
+
+  <section>
+    <h3>Grading Policy</h3>
+    <ul>
+      <li>Two midterms: 35% (17.5% each)</li>
+      <li>Labs and homework: 25%</li>
+      <li>Final project: 25%</li>
+      <li>Final presentation: 10%</li>
+      <li>Attendance: 5%</li>
+    </ul>
+    <p><strong>There is no final exam.</strong> You must attempt all exams and assignments to pass. You need a midterm average of at least 70% to earn a C− or higher.</p>
+    <p>I round the final percentage to the nearest whole number. Grade scale: ≥93 A, 90–92 A−, 87–89 B+, 83–86 B, 80–82 B−, 77–79 C+, 73–76 C, 70–72 C−, 67–69 D+, 63–66 D, 60–62 D−, &lt;60 F.</p>
+  </section>
+
+  <section id="schedule">
+    <h3>Weekly Topics &amp; Handouts</h3>
+    <p>Choose <strong>Read</strong> to open a chapter in your browser or the <strong>Lec</strong> link to download its Jupyter notebook. If your browser displays the file as text, save it with the <strong>.ipynb</strong> extension.</p>
+    <table>
+      <thead><tr><th>Week</th><th>Main Topic</th><th>Jupyter Notebook</th><th>HTML</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Your first Jupyter notebook</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/00_First_notebook.ipynb" download>Lec 00</a></td><td><a href="00_First_notebook.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>1</td><td>The questions behind data mining</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/01_Data_mining_questions.ipynb" download>Lec 01</a></td><td><a href="01_Data_mining_questions.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>1</td><td>Designing a fair experiment</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/02_Experiments.ipynb" download>Lec 02</a></td><td><a href="02_Experiments.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>2</td><td>Reading a table and seeing its patterns</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/03_Data_and_statistics.ipynb" download>Lec 03</a></td><td><a href="03_Data_and_statistics.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>2</td><td>Working with tables in Python</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/04_Tables_in_Python.ipynb" download>Lec 04</a></td><td><a href="04_Tables_in_Python.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>3</td><td>What a model learns</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/05_Statistical_learning.ipynb" download>Lec 05</a></td><td><a href="05_Statistical_learning.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>3</td><td>What a sample can tell us</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/06_Statistical_estimation.ipynb" download>Lec 06</a></td><td><a href="06_Statistical_estimation.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>4</td><td>Simple linear regression</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/07_Simple_linear_regression.ipynb" download>Lec 07</a></td><td><a href="07_Simple_linear_regression.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>4</td><td>How good is a regression model?</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/08_Regression_metrics_and_intervals.ipynb" download>Lec 08</a></td><td><a href="08_Regression_metrics_and_intervals.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>5</td><td>Multiple regression and categories</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/09_Multiple_regression_and_categories.ipynb" download>Lec 09</a></td><td><a href="09_Multiple_regression_and_categories.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>5</td><td>Logistic regression</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/10_Logistic_regression.ipynb" download>Lec 10</a></td><td><a href="10_Logistic_regression.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>6</td><td colspan="3"><strong>Exam 1 and Final Project Introduction</strong></td></tr>
+        <tr><td>7</td><td>Decision trees</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/11_Decision_trees.ipynb" download>Lec 11</a></td><td><a href="11_Decision_trees.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>7</td><td>Preparing data</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/12_Data_preprocessing.ipynb" download>Lec 12</a></td><td><a href="12_Data_preprocessing.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>7</td><td>Choosing useful features</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/13_Feature_selection.ipynb" download>Lec 13</a></td><td><a href="13_Feature_selection.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>8</td><td colspan="3"><strong>Spring Break</strong></td></tr>
+        <tr><td>9</td><td>Cross-validation and sampling</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/14_Cross_validation_and_sampling.ipynb" download>Lec 14</a></td><td><a href="14_Cross_validation_and_sampling.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>9</td><td>Support vector machines</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/15_Support_vector_machines.ipynb" download>Lec 15</a></td><td><a href="15_Support_vector_machines.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>10</td><td>Class imbalance and classification metrics</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/16_Class_imbalance_and_metrics.ipynb" download>Lec 16</a></td><td><a href="16_Class_imbalance_and_metrics.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>10</td><td>Ensemble learning</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/17_Ensembles.ipynb" download>Lec 17</a></td><td><a href="17_Ensembles.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>11</td><td colspan="3"><strong>Exam 2</strong></td></tr>
+        <tr><td>11</td><td>Clustering</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/18_Clustering.ipynb" download>Lec 18</a></td><td><a href="18_Clustering.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>11</td><td>Nearest neighbors and similarity</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/19_Nearest_neighbors.ipynb" download>Lec 19</a></td><td><a href="19_Nearest_neighbors.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>12</td><td>Vectors and matrices for attention</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/20_Vectors_and_matrices.ipynb" download>Lec 20</a></td><td><a href="20_Vectors_and_matrices.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>12</td><td>Embeddings and semantic search</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/21_Embeddings_and_search.ipynb" download>Lec 21</a></td><td><a href="21_Embeddings_and_search.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>13</td><td>Attention with queries, keys and values</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/22_Attention.ipynb" download>Lec 22</a></td><td><a href="22_Attention.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>13</td><td>Self-attention, masks and multiple heads</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/23_Self_attention.ipynb" download>Lec 23</a></td><td><a href="23_Self_attention.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>13</td><td>Inside a transformer</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/24_Transformer_architecture.ipynb" download>Lec 24</a></td><td><a href="24_Transformer_architecture.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>13</td><td>Using a pretrained transformer</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/25_Pretrained_transformer.ipynb" download>Lec 25</a></td><td><a href="25_Pretrained_transformer.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>14</td><td>Retrieval-augmented generation</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/26_Retrieval_augmented_generation.ipynb" download>Lec 26</a></td><td><a href="26_Retrieval_augmented_generation.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>14</td><td>Checking a RAG answer</td><td><a href="https://raw.githubusercontent.com/mujxie/CMSC452/main/27_Evaluating_RAG.ipynb" download>Lec 27</a></td><td><a href="27_Evaluating_RAG.html" target="_blank" rel="noopener">Read</a></td></tr>
+        <tr><td>15, 16</td><td colspan="3"><strong>Final Project Presentations</strong></td></tr>
+      </tbody>
+    </table>
+    <p>The schedule may change. Check D2L for updates.</p>
+  </section>
+
+  <section>
+    <h3>Useful Links</h3>
+    <ul>
+      <li><a href="https://cs.millersville.edu/~jxie/resources/">Other Course Resources</a></li>
+      <li><a href="https://jupyter.org/try">Try Jupyter</a></li>
+      <li><a href="https://pandas.pydata.org/docs/">pandas documentation</a></li>
+      <li><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  &copy; 2027 — Jingnan Xie — Millersville University
+</footer>
+
+<script>
+// Resolve chapter and syllabus links if this page is copied to the university website.
+if (location.protocol !== 'file:' && location.hostname !== 'mujxie.github.io') {
+  document.querySelectorAll('main a[href$=".html"], main a[href$=".pdf"]').forEach(link => {
+    link.href = new URL(link.getAttribute('href'), 'https://mujxie.github.io/CMSC452/').href;
+  });
+}
+// Save the raw notebook as a file even when the browser ignores cross-site download links.
+document.querySelectorAll('#schedule a[download]').forEach(link => {
+  link.addEventListener('click', async event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    try {
+      const response = await fetch(link.href);
+      if (!response.ok) throw new Error('Notebook unavailable');
+      const url = URL.createObjectURL(await response.blob());
+      const save = document.createElement('a');
+      save.href = url;
+      save.download = link.href.split('/').pop();
+      document.body.appendChild(save);
+      save.click();
+      save.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch {
+      window.location.assign(link.href);
+    }
+  });
+});
+
+function toggleNavbar(button) {
+  button.setAttribute("aria-expanded", button.getAttribute("aria-expanded") !== "true"); 
+  var links = document.querySelectorAll(".navbar a:not(.navbar-toggle)"); 
+  links.forEach(link => link.classList.toggle("show")); 
+}
+</script>
+</body>
+</html>

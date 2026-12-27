@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>CMSC 452 — Student lectures</title>
+<p><a href="https://mujxie.github.io/CMSC452/">Open the CMSC 452 course page</a></p>
+<script>
+const chapters=["00_First_notebook.html", "01_Data_mining_questions.html", "02_Experiments.html", "03_Data_and_statistics.html", "04_Tables_in_Python.html", "05_Statistical_learning.html", "06_Statistical_estimation.html", "07_Simple_linear_regression.html", "08_Regression_metrics_and_intervals.html", "09_Multiple_regression_and_categories.html", "10_Logistic_regression.html", "11_Decision_trees.html", "12_Data_preprocessing.html", "13_Feature_selection.html", "14_Cross_validation_and_sampling.html", "15_Support_vector_machines.html", "16_Class_imbalance_and_metrics.html", "17_Ensembles.html", "18_Clustering.html", "19_Nearest_neighbors.html", "20_Vectors_and_matrices.html", "21_Embeddings_and_search.html", "22_Attention.html", "23_Self_attention.html", "24_Transformer_architecture.html", "25_Pretrained_transformer.html", "26_Retrieval_augmented_generation.html", "27_Evaluating_RAG.html"];
+const hash=location.hash.match(/^#ch([0-9]{2})(?:-s[0-9]+)?$/);
+const file=chapters[hash?Number(hash[1]):0]||chapters[0];
+location.replace((location.protocol==='file:'?'../':'https://mujxie.github.io/CMSC452/')+file+(hash?hash[0]:''));
+</script></html>
